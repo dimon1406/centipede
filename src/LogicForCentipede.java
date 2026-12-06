@@ -8,16 +8,22 @@ public class LogicForCentipede implements Runnable {
     }
 
     @Override
-    public void run() throws InterruptedException{
-        synchronized (cen){
-            if(cen.getCurrentlyLeg() == numberLeg){
-                Thread.sleep(1000);
-                System.out.println(Thread.currentThread().getName() +
-                        "Centipede turn "+ numberLeg + " turn");
-                notifyAll();
-                wait();
+    public void run(){
+        try {
+            while(cen.isLegs(numberLeg)){
+            synchronized (cen) {
+                if (cen.getCurrentlyLeg() == numberLeg) {
+                    Thread.sleep(1000);
+                    System.out.println(Thread.currentThread().getName() +
+                            "Centipede turn " + numberLeg + " turn");
+                    cen.turnLeg();
+                    cen.notifyAll();
+                }
+                cen.wait();
             }
-            wait();
+            }
+        } catch (InterruptedException e){
+            System.out.println(e.getMessage());
         }
     }
 
