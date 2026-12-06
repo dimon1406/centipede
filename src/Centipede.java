@@ -6,11 +6,15 @@ public class Centipede {
     }
 
     public boolean isLegs(int leg){
-        return leg>=1 && leg<=quantityLegs;
+        return (leg>=1 && leg<=quantityLegs) && leg == currentlyLeg;
     }
 
     public int turnLeg(){
         currentlyLeg = currentlyLeg%quantityLegs +1;
+        return currentlyLeg;
+    }
+
+    public int getCurrentlyLeg(){
         return currentlyLeg;
     }
 }
