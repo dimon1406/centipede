@@ -1,2 +1,16 @@
 public class Centipede {
+    private int quantityLegs =1;
+    private int currentlyLeg =1;
+
+    public Centipede(int quantityLegs){
+    }
+
+    public boolean isLegs(int leg){
+        return leg>=1 && leg<=quantityLegs;
+    }
+
+    public int turnLeg(){
+        currentlyLeg = currentlyLeg%quantityLegs +1;
+        return currentlyLeg;
+    }
 }
