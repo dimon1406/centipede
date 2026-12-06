@@ -6,7 +6,7 @@ public class Centipede {
     }
 
     public boolean isLegs(int leg){
-        return (leg>=1 && leg<=quantityLegs) && leg == currentlyLeg;
+        return leg>=1 && leg<=quantityLegs;
     }
 
     public int turnLeg(){
